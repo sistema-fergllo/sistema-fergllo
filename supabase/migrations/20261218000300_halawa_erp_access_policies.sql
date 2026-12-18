@@ -124,7 +124,7 @@ create policy audit_org_read on halawa_erp.audit_log
 for select to authenticated using (organization_id is not null and halawa_erp.is_org_member(organization_id));
 
 create policy warehouse_branch_all on halawa_erp.warehouses
-for all to authenticated using (halawa_erp.can_access_branch((select branch_id from halawa_erp.warehouses w where w.id = id)))
+for all to authenticated using (halawa_erp.can_access_branch(branch_id))
 with check (halawa_erp.can_access_branch(branch_id));
 
 create policy journal_entry_org_all on halawa_erp.journal_entries
